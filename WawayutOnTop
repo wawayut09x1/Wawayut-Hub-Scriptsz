@@ -1,0 +1,102 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Create Window
+local Window = Rayfield:CreateWindow({
+   Name = "Troll Slapping Tower",
+   Icon = 0,
+   LoadingTitle = "WawayutOnTop",
+   LoadingSubtitle = "by Wawayut",
+   ShowText = "Rayfield",
+   Theme = "DarkBlue",
+   ToggleUIKeybind = "K",
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false,
+
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil,
+      FileName = "Big Hub"
+   },
+
+   Discord = {
+      Enabled = false,
+      Invite = "noinvitelink",
+      RememberJoins = true
+   },
+
+   KeySystem = false,
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "Key: WawayutOnTop",
+      FileName = "Key",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"WawayutOnTop"}
+   }
+})
+
+-- ✅ Notification
+Rayfield:Notify({
+   Title = "WawayutOnTop Script",
+   Content = "Subscribed For More!",
+   Duration = 6.5,
+   Image = 4483362458,
+})
+
+-- ✅ Free Slap Tab
+local SlapTab = Window:CreateTab("Free Slap", 4483362458)
+
+-- Function to Create Glove Equip Buttons
+local function createGloveButton(gloveName)
+   SlapTab:CreateButton({
+      Name = "Equip " .. gloveName,
+      Callback = function()
+         local args = {gloveName}
+         game:GetService("ReplicatedStorage"):WaitForChild("EquipSlapEvent"):FireServer(unpack(args))
+      end
+   })
+end
+
+-- ✅ Add Glove Buttons
+createGloveButton("God's Hand")
+createGloveButton("TripleSlap")
+createGloveButton("StunSlap")
+createGloveButton("SwapperSlap")
+createGloveButton("GalaxySlap")
+createGloveButton("MagnetSlap")
+createGloveButton("StreakSlap")
+createGloveButton("PoisonSlap")
+createGloveButton("SpinSlap")
+
+-- ✅ Auto Slap Tab
+local AutoTab = Window:CreateTab("Auto Slap", 4483362458)
+
+-- Auto Slapping Toggle (100x Speed - works with all gloves)
+local autoSlapEnabled = false
+
+AutoTab:CreateToggle({
+   Name = "Auto Slapping (All Gloves)",
+   CurrentValue = false,
+   Callback = function(Value)
+      autoSlapEnabled = Value
+      while autoSlapEnabled do
+         for _, v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer and v.Character then
+               -- Detect any tool with a Remote/Event in it
+               local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+               if tool and tool:FindFirstChildWhichIsA("RemoteEvent") then
+                  local remote = tool:FindFirstChildWhichIsA("RemoteEvent")
+                  local args = {
+                     "slash",
+                     v.Character,
+                     Vector3.new(39.664, 0, -30.442)
+                  }
+                  remote:FireServer(unpack(args))
+               end
+            end
+         end
+         task.wait(0.01) -- 100x speed
+      end
+   end
+})
